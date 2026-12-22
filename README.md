@@ -28,7 +28,7 @@ Setup environment:
 pip install -r requirements.txt
 ```
 
-Library utama yang digunakan: `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`, `joblib`, dan `streamlit`.
+Library utama yang digunakan: `pandas`, `numpy`, `scikit-learn`, `joblib`, dan `streamlit`. Untuk menjalankan notebook secara lengkap, tambahkan `matplotlib`, `seaborn`, dan `jupyter` pada environment lokal Anda.
 
 ## Business Dashboard
 
@@ -55,7 +55,7 @@ streamlit run app.py
 
 Setelah dijalankan, buka browser pada alamat `http://localhost:8501`, isi data pendaftaran mahasiswa, lalu klik tombol **Hitung skor risiko** untuk memperoleh skor risiko dropout dan status peninjauan.
 
-Link Prototype Streamlit Community Cloud: (isi setelah deploy, contoh: https://dicoding-submission-penerapan-ds.streamlit.app)
+Link Prototype Streamlit Community Cloud: https://dicoding-submission-penerapan-ds-akbarrizqi167.streamlit.app
 
 ## Conclusion
 
