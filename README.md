@@ -1,46 +1,76 @@
-Proyek Akhir: Menyelesaikan Permasalahan Perusahaan Edutech
+# Proyek Akhir: Menyelesaikan Permasalahan Perusahaan Edutech
 
-Business Understanding
-Jaya Jaya Institut adalah sebuah institusi pendidikan tinggi yang menghadapi tantangan besar berupa tingginya tingkat mahasiswa yang mengalami dropout (putus kuliah). Hal ini berdampak negatif pada reputasi institusi serta efisiensi operasional akademik.
+## Business Understanding
 
-Permasalahan Bisnis
-- Tingginya jumlah mahasiswa yang gagal menyelesaikan studi tepat waktu atau memutuskan keluar (dropout).
-- Kurangnya sistem deteksi dini bagi institusi untuk mengenali mahasiswa berisiko tinggi sejak semester awal.
+Jaya Jaya Institut merupakan institusi pendidikan tinggi yang menghadapi permasalahan serius berupa tingginya jumlah mahasiswa yang mengalami *dropout* (putus kuliah sebelum lulus). Tingginya angka dropout berdampak negatif pada reputasi institusi, efisiensi pembiayaan, dan capaian kelulusan. Oleh karena itu, institusi membutuhkan solusi berbasis data untuk memahami faktor-faktor penyebab dropout, memantau performa mahasiswa, serta mendeteksi mahasiswa berisiko dropout sedini mungkin agar dapat diberikan pendampingan yang tepat.
 
-Cakupan Proyek
-- Melakukan analisis eksploratif (EDA) terhadap data historis mahasiswa Jaya Jaya Institut.
-- Membangun model machine learning prediktif dengan menyaring hanya mahasiswa berstatus Dropout dan Graduate (memisahkan mahasiswa Enrolled untuk prediksi masa depan).
-- Membangun dashboard analitik interaktif untuk memonitor faktor-faktor risiko.
-- Menyediakan prototype aplikasi web (Streamlit) yang siap digunakan oleh tim akademik.
-- Memberikan rekomendasi action items strategis.
+### Permasalahan Bisnis
 
-Persiapan
+1. Banyak mahasiswa Jaya Jaya Institut yang berhenti studi (*dropout*) sebelum menyelesaikan pendidikannya.
+2. Institusi belum memiliki sistem deteksi dini untuk mengenali mahasiswa berisiko dropout, terutama berdasarkan data yang tersedia pada saat pendaftaran dan semester awal.
+3. Institusi belum memiliki dashboard pemantauan yang memudahkan pengambilan keputusan mengenai faktor-faktor utama yang berkaitan dengan dropout mahasiswa.
 
-Sumber data: Dataset historis akademik mahasiswa Jaya Jaya Institut (data.csv dengan delimiter ';').
+### Cakupan Proyek
+
+1. Melakukan analisis data eksploratif (EDA) terhadap data historis mahasiswa Jaya Jaya Institut untuk menemukan faktor yang berkaitan dengan status dropout.
+2. Membangun model machine learning klasifikasi biner untuk memprediksi potensi dropout mahasiswa. Pelatihan model hanya menggunakan mahasiswa berstatus **Dropout** dan **Graduate**, sedangkan mahasiswa berstatus **Enrolled** dipisahkan dan tidak digunakan dalam pelatihan karena status akhirnya belum diketahui.
+3. Membangun dashboard interaktif untuk memantau tingkat dropout berdasarkan faktor-faktor penting (kemajuan semester 1, status pembayaran, beasiswa, program studi, dan atribut lainnya).
+4. Membangun prototipe solusi machine learning berbasis Streamlit yang siap digunakan oleh tim akademik.
+5. Menyusun rekomendasi *action items* bagi manajemen Jaya Jaya Institut.
+
+### Persiapan
+
+Sumber data: Dataset historis akademik mahasiswa Jaya Jaya Institut (`data/data.csv`, delimiter `;`) berisi 4.424 baris dan 37 kolom. Kolom target adalah `Status` dengan tiga nilai: `Dropout` (1.421), `Graduate` (2.209), dan `Enrolled` (794).
 
 Setup environment:
+
 ```bash
 pip install -r requirements.txt
 ```
 
-Business Dashboard
-Dashboard interaktif telah dibangun menggunakan Tableau Public untuk memonitor tingkat dropout berdasarkan status pembayaran, kemajuan semester 1, dan program studi.
-- Tautan Dashboard: https://public.tableau.com/views/Jaya_Jaya_Institut_Dropout_Monitoring/JayaJayaInstitutPemantauanDropout?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link
+Library utama yang digunakan: `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`, `joblib`, dan `streamlit`.
 
-Menjalankan Sistem Machine Learning
-Model machine learning dilatih menggunakan data terfilter (Dropout vs Graduate) dan disimpan dalam berkas model/dropout.joblib. Prototype web interaktif dikembangkan menggunakan Streamlit (app.py).
+## Business Dashboard
 
-Cara menjalankan secara lokal:
+Dashboard interaktif dibuat menggunakan **Tableau Public** untuk membantu Jaya Jaya Institut memahami data dan memonitor performa mahasiswa. Dashboard menampilkan visualisasi faktor-faktor utama yang berkaitan dengan dropout dalam bentuk persentase (%), yaitu:
+
+1. **Distribusi Status Mahasiswa** (jumlah Dropout, Enrolled, dan Graduate).
+2. **Kemajuan Semester 1** (proporsi dropout berdasarkan kelompok persentase kelulusan unit semester 1).
+3. **Status Pembayaran Uang Kuliah** (proporsi dropout mahasiswa lunas vs belum lunas).
+4. **Prioritas Per Program Studi** (proporsi dropout per program studi diurutkan dari yang tertinggi).
+5. Faktor tambahan: jenis kelamin, penerima beasiswa, dan tunggakan biaya.
+
+Link Dashboard: https://public.tableau.com/views/Jaya_Jaya_Institut_Dropout_Monitoring/JayaJayaInstitutPemantauanDropout?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link
+
+## Menjalankan Sistem Machine Learning
+
+Prototipe sistem machine learning dibangun menggunakan Streamlit dan memuat model yang telah dilatih pada notebook (`model/dropout.joblib`). Model tersebut dilatih hanya pada 3.630 mahasiswa berstatus Dropout dan Graduate dengan target biner `1 = Dropout` dan `0 = Graduate`.
+
+Cara menjalankan prototipe secara lokal:
+
 ```bash
+pip install -r requirements.txt
 streamlit run app.py
 ```
-- Link Streamlit Cloud: *(Tautan Streamlit Community Cloud Anda)*
 
-Conclusion
-1. Pemodelan biner antara Dropout dan Graduate menghasilkan model klasifikasi yang valid dan akurat (akurasi ~92%).
-2. Faktor akademik semester 1 dan status tunggakan finansial (Tuition fees up to date) adalah prediktor utama mahasiswa mengalami dropout.
+Setelah dijalankan, buka browser pada alamat `http://localhost:8501`, isi data pendaftaran mahasiswa, lalu klik tombol **Hitung skor risiko** untuk memperoleh skor risiko dropout dan status peninjauan.
 
-Rekomendasi Action Items
-- Program Intervensi Dini Akademik: Memberikan bimbingan belajar khusus atau konseling bagi mahasiswa yang menunjukkan performa rendah pada akhir semester 1.
-- Kebijakan Keringanan & Reminder Finansial: Mengadakan sistem pengingat otomatis dan opsi restrukturisasi pembayaran bagi mahasiswa yang memiliki tunggakan uang kuliah.
-- Fokus Alokasi Sumber Daya Program Studi: Melakukan audit kurikulum dan penguatan dukungan akademik secara intensif pada program studi dengan tingkat dropout tertinggi.
+Link Prototype Streamlit Community Cloud: (isi setelah deploy, contoh: https://dicoding-submission-penerapan-ds.streamlit.app)
+
+## Conclusion
+
+1. **Target pemodelan yang valid:** Dengan mengecualikan mahasiswa berstatus `Enrolled` dan membentuk target biner `1 = Dropout` dan `0 = Graduate`, model menjadi lebih valid karena tidak mencampur mahasiswa yang belum memiliki status akhir dengan lulusan.
+2. **Faktor utama dropout:**
+   - **Kelulusan semester 1:** Mahasiswa dengan 0% unit disetujui pada semester 1 memiliki rata-rata proporsi dropout 91,64%, sedangkan mahasiswa dengan 100% unit disetujui hanya 8,74%. Kelompok >0–<50% mencapai 72,90%.
+   - **Status pembayaran uang kuliah:** Mahasiswa yang belum lunas memiliki proporsi dropout 86,55%, jauh lebih tinggi dibanding mahasiswa yang lunas (24,74%).
+   - **Penerima beasiswa:** Mahasiswa non-penerima beasiswa memiliki proporsi dropout 38,71%, sedangkan penerima beasiswa 12,19%.
+   - **Program studi:** Program studi kode 33 (66,67%), 9130 (55,32%), dan 9119 (54,12%) memiliki proporsi dropout tertinggi.
+3. **Performa model:** Random Forest yang dilatih menggunakan fitur pendaftaran (mode aplikasi, program studi, kualifikasi sebelumnya, urutan pilihan, nilai kualifikasi, nilai masuk) menghasilkan Average Precision 0,6816, Precision 51,19%, Recall 83,10%, F1 63,36%, dan Accuracy 62,40% pada ambang optimal 0,30. Model berperan sebagai alat skrining awal untuk memprioritaskan pendampingan, bukan untuk menolak pendaftaran.
+
+### Rekomendasi Action Items
+
+- **Program intervensi akademik dini:** Memberikan bimbingan belajar, konseling, atau kelas remedial bagi mahasiswa dengan capaian semester 1 rendah (terutama yang belum menyetujui unit kuliah).
+- **Kebijakan pembayaran yang fleksibel:** Menyediakan sistem pengingat otomatis serta opsi cicilan/keringanan bagi mahasiswa dengan tunggakan uang kuliah agar tidak berhenti studi karena kendala finansial.
+- **Prioritas program studi:** Melakukan evaluasi kurikulum dan penguatan dukungan akademik pada program studi dengan proporsi dropout tertinggi (kode 33, 9130, 9119, dan 9991).
+- **Pemanfaatan skor risiko untuk pendampingan:** Menggunakan skor risiko dari prototipe Streamlit sebagai dasar penawaran sesi bimbingan akademik secara proaktif, bukan sebagai dasar penolakan pendaftaran atau sanksi.
+- **Pemantauan berkelanjutan:** Memperbarui dashboard secara berkala dan memvalidasi ulang model dengan kohort mahasiswa terbaru.

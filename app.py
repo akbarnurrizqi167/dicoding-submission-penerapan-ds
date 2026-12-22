@@ -148,8 +148,9 @@ def main():
         metrics = bundle['test_metrics']
         st.write(f"**{bundle['model_name']}** · Holdout historis: AP {id_number(metrics['AP'])}, "
                  f"precision {id_number(metrics['Precision'] * 100, 1)}%, recall {id_number(metrics['Recall'] * 100, 1)}%.")
-        st.write('Targetnya dropout yang tercatat. Enrolled dan Graduate termasuk bukan dropout tercatat; '
-                 'Enrolled bukan berarti lulus. Tidak ada tanggal kejadian atau pengujian pada kohort baru.')
+        st.write('Model dilatih hanya pada mahasiswa berstatus Dropout dan Graduate. Mahasiswa berstatus Enrolled '
+                 'dikeluarkan dari pelatihan karena status akhirnya belum diketahui, dan disiapkan sebagai data '
+                 'prediksi di masa depan. Tidak ada pengujian pada kohort baru.')
         st.write('Gunakan hanya untuk menawarkan dukungan, bukan untuk menolak pendaftaran, memberikan sanksi, '
                  'atau membatasi akses layanan.')
 
